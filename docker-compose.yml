@@ -1,0 +1,20 @@
+services:
+  growpain:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: growpain:local
+    container_name: growpain
+    ports:
+      - "3000:3000"
+    # .env.local is optional — Stripe + admin features need it, the rest works
+    # without. Create one from .env.local.example when you're ready.
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    volumes:
+      # SQLite DB + uploaded photos persist across container restarts
+      - ./data:/app/data
+    restart: unless-stopped

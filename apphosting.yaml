@@ -1,0 +1,33 @@
+# Firebase App Hosting backend config.
+# https://firebase.google.com/docs/app-hosting/configure
+runConfig:
+  minInstances: 0
+  maxInstances: 4
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  # Public, non-secret values can live here directly.
+  - variable: NEXT_PUBLIC_APP_NAME
+    value: growpain
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # Secrets are stored in Secret Manager. Create them with:
+  #   firebase apphosting:secrets:set STRIPE_SECRET_KEY
+  #   firebase apphosting:secrets:set STRIPE_WEBHOOK_SECRET
+  #   firebase apphosting:secrets:set ADMIN_PASSWORD
+  - variable: STRIPE_SECRET_KEY
+    secret: STRIPE_SECRET_KEY
+    availability:
+      - RUNTIME
+  - variable: STRIPE_WEBHOOK_SECRET
+    secret: STRIPE_WEBHOOK_SECRET
+    availability:
+      - RUNTIME
+  - variable: ADMIN_PASSWORD
+    secret: ADMIN_PASSWORD
+    availability:
+      - RUNTIME

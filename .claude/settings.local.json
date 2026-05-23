@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir C:\\\\Users\\\\Admin\\\\Documents\\\\GitHub\\\\growpain *)",
+      "PowerShell(npm *)",
+      "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -Last 40)",
+      "Read(//c/Users/Admin/AppData/Local/Temp/claude/C--Users-Admin-Documents-GitHub-growpain/dc1f4481-7cc7-4481-ba93-c7fd8a27becf/tasks/**)",
+      "PowerShell($urls = @\\(\"http://localhost:3000/\", \"http://localhost:3000/browse/grief\", \"http://localhost:3000/plant/marigold\", \"http://localhost:3000/community\", \"http://localhost:3000/help-me-choose\"\\); foreach \\($u in $urls\\) { try { $r = Invoke-WebRequest -Uri $u -UseBasicParsing -TimeoutSec 30; \"$\\($r.StatusCode\\)  $u  \\($\\([math]::Round\\($r.RawContentLength/1024,1\\)\\) KB\\)\" } catch { \"ERR    $u  $\\($_.Exception.Message\\)\" } })",
+      "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -Last 30)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/plant/marigold\" -UseBasicParsing -TimeoutSec 20; \"PAGE: $\\($r.StatusCode\\)\" } catch { \"PAGE ERR: $\\($_.Exception.Message\\)\" }; try { $r2 = Invoke-WebRequest -Uri \"http://localhost:3000/api/checkout\" -Method POST -Body '{\"slug\":\"marigold\"}' -ContentType \"application/json\" -UseBasicParsing -TimeoutSec 20; \"API: $\\($r2.StatusCode\\) $\\($r2.Content\\)\" } catch { $resp = $_.Exception.Response; if \\($resp\\) { $reader = New-Object System.IO.StreamReader\\($resp.GetResponseStream\\(\\)\\); \"API: $\\([int]$resp.StatusCode\\) $\\($reader.ReadToEnd\\(\\)\\)\" } else { \"API ERR: $\\($_.Exception.Message\\)\" } })",
+      "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -Last 60)",
+      "PowerShell($urls = @\\(\"/\", \"/browse/grief\", \"/plant/marigold\", \"/community\", \"/community/new\", \"/help-me-choose\", \"/admin/curator\", \"/name-yourself\", \"/checkout/success?session_id=test\"\\); foreach \\($u in $urls\\) { try { $r = Invoke-WebRequest -Uri \"http://localhost:3000$u\" -UseBasicParsing -TimeoutSec 30; \"{0,3}  {1}\" -f $r.StatusCode, $u } catch { $resp = $_.Exception.Response; if \\($resp\\) { $reader = New-Object System.IO.StreamReader\\($resp.GetResponseStream\\(\\)\\); $body = $reader.ReadToEnd\\(\\); \"{0,3}  {1}  err={2}\" -f [int]$resp.StatusCode, $u, $body.Substring\\(0,[Math]::Min\\(200,$body.Length\\)\\) } else { \"ERR  $u  $\\($_.Exception.Message\\)\" } } })",
+      "PowerShell(if \\(Test-Path \"C:\\\\Users\\\\Admin\\\\Documents\\\\GitHub\\\\growpain\\\\data\\\\growpain.db\"\\) { $sz = \\(Get-Item \"C:\\\\Users\\\\Admin\\\\Documents\\\\GitHub\\\\growpain\\\\data\\\\growpain.db\"\\).Length; \"DB file present: $sz bytes\" } else { \"DB not yet created\" }; Get-ChildItem -Force \"C:\\\\Users\\\\Admin\\\\Documents\\\\GitHub\\\\growpain\\\\data\" -ErrorAction SilentlyContinue | Select-Object Name, Length)",
+      "PowerShell(docker compose version *)",
+      "PowerShell(docker info *)",
+      "PowerShell(Test-Path *)",
+      "PowerShell(docker compose up *)",
+      "PowerShell(Get-NetTCPConnection *)",
+      "Bash(npm run *)",
+      "Bash(where firebase *)",
+      "Bash(firebase --version)",
+      "Bash(npm uninstall *)",
+      "Bash(npx tsc *)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(firebase projects:list)",
+      "Bash(gh auth *)",
+      "Bash(firebase login:list)",
+      "Bash(gcloud --version)",
+      "Bash(git init *)",
+      "Bash(git config *)",
+      "Bash(git checkout *)",
+      "Bash(git add *)"
+    ]
+  }
+}

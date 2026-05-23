@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "growpain",
+    "dev": "growpain-dev"
+  }
+}
