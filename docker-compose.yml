@@ -6,15 +6,20 @@ services:
     image: growpain:local
     container_name: growpain
     ports:
-      - "3000:3000"
+      - "3030:3000"
     # .env.local is optional — Stripe + admin features need it, the rest works
     # without. Create one from .env.local.example when you're ready.
     env_file:
       - path: .env.local
         required: false
     environment:
-      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3030}
+      GOOGLE_APPLICATION_CREDENTIALS: /app/secrets/service-account.json
+      FIREBASE_PROJECT_ID: growpain
+      FIREBASE_STORAGE_BUCKET: growpain.firebasestorage.app
     volumes:
+      # Service account key for firebase-admin (read-only mount)
+      - ./service-account.json:/app/secrets/service-account.json:ro
       # SQLite DB + uploaded photos persist across container restarts
       - ./data:/app/data
     restart: unless-stopped

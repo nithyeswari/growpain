@@ -5,6 +5,8 @@ out/
 build/
 .env
 .env*.local
+service-account.json
+*-service-account.json
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
